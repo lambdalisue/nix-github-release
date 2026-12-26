@@ -119,7 +119,7 @@ jobs:
       PIN: ${{ inputs.cachix-pin }}
     steps:
       # The token only raises the GitHub API rate limit Nix fetches under.
-      - uses: cachix/install-nix-action@v31.11.2
+      - uses: cachix/install-nix-action@v32.1.1
         with:
           github_access_token: ${{ github.token }}
       # Not the daemon: it is stopped with a fixed drain timeout, which a
