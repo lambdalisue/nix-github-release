@@ -28,7 +28,9 @@ Let a Nix flake fetched at a GitHub release tag build as that release.
 
 ## Quality gate
 
-Run `just ci` before reporting a change as done. CI runs the same recipe.
+Run `just ci` before reporting a change as done. CI runs the same recipe on
+Linux. The manual **Native verification** workflow covers macOS; run it on the
+branch when `build.yml` changes, since projects call that on macOS too.
 
 ## Layout
 

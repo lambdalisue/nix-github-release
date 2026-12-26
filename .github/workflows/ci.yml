@@ -16,11 +16,7 @@ permissions:
 
 jobs:
   ci:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -33,8 +29,9 @@ jobs:
       - run: just ci
 
   # The reusable workflow, called the way a project calls it, on the example
-  # flake of this commit.
+  # flake of this commit. macOS is left to native.yml.
   example:
     uses: ./.github/workflows/build.yml
     with:
+      runners: '["ubuntu-latest", "ubuntu-24.04-arm"]'
       dir: tests/example
